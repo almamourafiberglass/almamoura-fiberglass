@@ -18,7 +18,59 @@ document.addEventListener('DOMContentLoaded', () => {
   initContactForm();
   initSmoothScroll();
   initSocialSpeedDial();
+  initSectionReveal();
+  initImageFadeLoad();
 });
+
+/* --------------------------------------------------------------------------
+   SECTION REVEAL ANIMATIONS (Intersection Observer)
+   -------------------------------------------------------------------------- */
+function initSectionReveal() {
+  // Skip if user prefers reduced motion
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const sections = document.querySelectorAll('section, .stats-section, .hero-section');
+  if (!sections.length) return;
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target); // fire once
+      }
+    });
+  }, {
+    threshold: 0.08,
+    rootMargin: '0px 0px -40px 0px'
+  });
+
+  sections.forEach(section => {
+    section.classList.add('reveal');
+    observer.observe(section);
+  });
+
+  // Also watch individual reveal-* elements
+  document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => {
+    observer.observe(el);
+  });
+}
+
+/* --------------------------------------------------------------------------
+   IMAGE FADE-IN ON LOAD
+   -------------------------------------------------------------------------- */
+function initImageFadeLoad() {
+  const images = document.querySelectorAll('img');
+  images.forEach(img => {
+    if (img.complete && img.naturalWidth > 0) {
+      img.classList.add('loaded');
+    } else {
+      img.addEventListener('load', () => img.classList.add('loaded'));
+      img.addEventListener('error', () => img.classList.add('loaded')); // don't block on error
+    }
+  });
+}
+
+
 
 /* --------------------------------------------------------------------------
    SOCIAL SPEED-DIAL POPUP — Instagram · LinkedIn · WhatsApp
