@@ -11,8 +11,8 @@ const DEFAULT_CMS_DATA = {
     logoUrl: '../assets/images/logo-transparent.png',
     faviconUrl: '../assets/images/logo-transparent.png',
     primaryColor: '#F5B800',
-    whatsappNumber: '+971504677800',
-    primaryPhone: '+971 50 467 7800',
+    whatsappNumber: '+971555115580',
+    primaryPhone: '+971 55 511 5580',
     secondaryPhone: '+971 55 511 5580',
     email: 'Info@almamourafiberglass.ae',
     address: 'Shop / Warehouse No. 06, South Sector, Industrial Area 2, Ajman – UAE',
@@ -26,7 +26,7 @@ const DEFAULT_CMS_DATA = {
     instagram: 'https://www.instagram.com/almamourafiberglass',
     facebook: 'https://www.facebook.com/almamourafiberglass',
     youtube: 'https://www.youtube.com/@almamourafiberglass',
-    whatsapp: 'https://wa.me/971504677800'
+    whatsapp: 'https://wa.me/971555115580'
   },
   seo: {
     metaTitle: 'Al Mamoura Fiberglass | Fiberglass Pools, Fountains & Landscaping',
